@@ -165,7 +165,7 @@ export function ShiftEditorModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-4 max-h-[80vh] overflow-y-auto">
+        <form onSubmit={handleSubmit} className="liquid-scroll p-4 space-y-4 max-h-[80vh] overflow-y-auto">
           {/* Quick presets */}
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">

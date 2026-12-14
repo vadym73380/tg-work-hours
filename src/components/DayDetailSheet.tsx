@@ -127,7 +127,7 @@ export function DayDetailSheet({
           </button>
         </div>
 
-        <div className="p-4 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div className="liquid-scroll p-4 space-y-4 max-h-[75vh] overflow-y-auto">
           {/* Availability segmented control (Column C) */}
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">

@@ -125,7 +125,7 @@ export function SettingsModal({
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="p-4 space-y-4 max-h-[82vh] overflow-y-auto">
+        <form onSubmit={handleSave} className="liquid-scroll p-4 space-y-4 max-h-[82vh] overflow-y-auto">
           {/* Rate & Currency */}
           <div className="grid grid-cols-2 gap-3">
             <label className="block">

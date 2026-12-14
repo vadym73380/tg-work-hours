@@ -31,7 +31,25 @@ var FIRST_DATA_ROW = 3;
 
 function doGet(e) {
   var params = (e && e.parameter) || {};
-  return handleRequest_(params);
+  var merged = {};
+  var keys = Object.keys(params);
+  for (var i = 0; i < keys.length; i++) {
+    merged[keys[i]] = params[keys[i]];
+  }
+  if (params.payload) {
+    try {
+      var parsed = JSON.parse(params.payload);
+      if (parsed && typeof parsed === 'object') {
+        var pKeys = Object.keys(parsed);
+        for (var j = 0; j < pKeys.length; j++) {
+          merged[pKeys[j]] = parsed[pKeys[j]];
+        }
+      }
+    } catch (err) {
+      return jsonResponse_({ ok: false, error: 'Invalid JSON payload: ' + err.message });
+    }
+  }
+  return handleRequest_(merged);
 }
 
 function doPost(e) {
@@ -184,9 +202,10 @@ function readSheetRows_(sheet, tz, year, month, onlyPopulated) {
 function handleRead_(ss, payload) {
   var year = payload.year ? Number(payload.year) : null;
   var month = payload.month ? Number(payload.month) : null;
-  var onlyPopulated = payload.onlyPopulated === true;
+  var onlyPopulated = payload.onlyPopulated === true || payload.onlyPopulated === 'true';
+  var allSheetsRequested = payload.allSheets === true || payload.allSheets === 'true';
   var allSheetsMode =
-    payload.allSheets === true &&
+    allSheetsRequested &&
     (!payload.sheetName || String(payload.sheetName).trim() === '') &&
     (!DEFAULT_SHEET_NAME || DEFAULT_SHEET_NAME.trim() === '');
 
